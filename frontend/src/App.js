@@ -60,15 +60,17 @@ function App() {
     setLoading(false);
   };
 
-  // Ultra-smooth scrolling - buttery feel
+  // Optimized smooth scrolling for performance
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.5,
-      easing: (t) => 1 - Math.pow(1 - t, 3),
+      duration: 1.0, // Reduced from 1.5s for better responsiveness
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Exponential decay for smooth deceleration
       smoothWheel: true,
-      wheelMultiplier: 0.8,
-      touchMultiplier: 1.5,
+      wheelMultiplier: 1.0, // Increased from 0.8 for more responsive feel
+      touchMultiplier: 2.0, // Native-like touch response
+      smoothTouch: false, // Disable smooth scroll on touch devices - use native for better performance
       infinite: false,
+      syncTouch: true, // Keep touch synchronized for better mobile experience
     });
 
     let rafId;

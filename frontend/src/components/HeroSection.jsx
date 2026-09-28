@@ -118,13 +118,13 @@ const LightThemeHero = () => {
               style={{ animationDelay: `${0.6 + index * 0.2}s` }}
             >
               {/* Card Container - Premium Design */}
-              <div className="relative h-[620px] rounded-3xl overflow-hidden bg-white shadow-2xl hover:shadow-3xl transition-all duration-500 hover:-translate-y-6 border-2 border-gray-100">
+              <div className="relative h-[620px] rounded-3xl overflow-hidden bg-white shadow-2xl hover:shadow-3xl transition-shadow duration-300 hover:-translate-y-2 border-2 border-gray-100" style={{ transition: 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease' }}>
                 {/* Background Image with Better Overlay */}
                 <div className="absolute inset-0">
                   <img 
                     src={brand.image}
                     alt={brand.name}
-                    className="w-full h-full object-cover opacity-30 group-hover:opacity-40 transition-all duration-700 group-hover:scale-105"
+                    className="w-full h-full object-cover opacity-30 group-hover:opacity-40 transition-opacity duration-300 group-hover:scale-105"
                   />
                   <div 
                     className="absolute inset-0"
@@ -138,7 +138,7 @@ const LightThemeHero = () => {
                   <div className="flex flex-col items-center text-center">
                     {brand.logo ? (
                       <div 
-                        className={`w-40 h-40 rounded-3xl overflow-hidden shadow-2xl mb-5 bg-white group-hover:scale-105 transition-transform duration-500 ${
+                        className={`w-40 h-40 rounded-3xl overflow-hidden shadow-2xl mb-5 bg-white group-hover:scale-105 transition-transform duration-300 ${
                           brand.id === 'canobond' ? '' : 'p-4 flex items-center justify-center'
                         }`}
                         style={{ 
@@ -203,10 +203,11 @@ const LightThemeHero = () => {
                     {/* CTA Button */}
                     <div className="flex justify-center">
                       <div 
-                        className="inline-flex items-center space-x-3 px-8 py-4 rounded-full shadow-xl group-hover:shadow-2xl transition-all duration-300 group-hover:translate-y-[-4px]"
+                        className="inline-flex items-center space-x-3 px-8 py-4 rounded-full shadow-xl transition-transform duration-200"
                         style={{ 
                           backgroundColor: brand.color,
-                          boxShadow: `0 8px 30px ${brand.color}70`
+                          boxShadow: `0 8px 30px ${brand.color}70`,
+                          transform: 'translateZ(0)' // GPU acceleration
                         }}
                       >
                         <span className="font-bold text-white text-base tracking-wide">Explore Products</span>

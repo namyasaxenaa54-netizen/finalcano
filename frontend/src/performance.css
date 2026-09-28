@@ -4,13 +4,55 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Hardware acceleration for transforms */
-.group,
-[class*="hover:"],
-[class*="transition"] {
+/* Optimize scroll container */
+html {
+  scroll-behavior: auto; /* Let Lenis handle smooth scrolling */
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* GPU acceleration for frequently animated elements */
+.group:hover,
+[class*="hover:"]:hover,
+button:hover,
+a:hover {
+  will-change: transform, opacity;
+}
+
+/* Remove will-change after animation completes */
+.group:not(:hover),
+[class*="hover:"]:not(:hover),
+button:not(:hover),
+a:not(:hover) {
   will-change: auto;
+}
+
+/* Optimize transform animations */
+[class*="transition"],
+[class*="transform"],
+[class*="translate"],
+[class*="scale"] {
   transform: translateZ(0);
   backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Reduce animation complexity on mobile */
+@media (max-width: 768px) {
+  [class*="transition-all"] {
+    transition-property: transform, opacity !important;
+  }
+  
+  [class*="hover:shadow"] {
+    transition: transform 0.2s ease !important;
+  }
+}
+
+/* Optimize shadow animations - use transform instead */
+[class*="hover:shadow"] {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Optimize animations */
@@ -22,7 +64,13 @@
   }
 }
 
-/* Smooth scrolling fallback */
-html {
-  scroll-behavior: smooth;
+/* Optimize image rendering */
+img {
+  content-visibility: auto;
+  contain: layout style paint;
+}
+
+/* Lazy load optimization */
+[loading="lazy"] {
+  content-visibility: auto;
 }
