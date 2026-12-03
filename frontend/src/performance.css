@@ -1,76 +1,57 @@
-/* Performance optimizations */
-* {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* Optimize scroll container */
-html {
-  scroll-behavior: auto; /* Let Lenis handle smooth scrolling */
-}
+/* Performance + smooth-scroll styles
+ *
+ * Removed on purpose (they caused the scroll lag):
+ *  - A global `transform: translateZ(0); perspective; backface-visibility` on every
+ *    element whose class contained "transition"/"scale"/"translate". That promoted
+ *    hundreds of elements to their own GPU layers (huge memory + compositing cost
+ *    every scrolled frame) and overrode Tailwind's own hover transforms.
+ *  - `content-visibility: auto` on every <img>. Without an intrinsic size the
+ *    images collapse until they come on screen, so the page height kept changing
+ *    mid-scroll and the scroll position jumped.
+ *  - Toggling `will-change` on hover for every button/link.
+ */
 
 body {
   overflow-x: hidden;
 }
 
-/* GPU acceleration for frequently animated elements */
-.group:hover,
-[class*="hover:"]:hover,
-button:hover,
-a:hover {
-  will-change: transform, opacity;
+/* Lenis recommended styles */
+html.lenis,
+html.lenis body {
+  height: auto;
 }
 
-/* Remove will-change after animation completes */
-.group:not(:hover),
-[class*="hover:"]:not(:hover),
-button:not(:hover),
-a:not(:hover) {
-  will-change: auto;
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
-/* Optimize transform animations */
-[class*="transition"],
-[class*="transform"],
-[class*="translate"],
-[class*="scale"] {
-  transform: translateZ(0);
-  backface-visibility: hidden;
-  perspective: 1000px;
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
 }
 
-/* Reduce animation complexity on mobile */
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Only animate cheap properties on small screens */
 @media (max-width: 768px) {
   [class*="transition-all"] {
     transition-property: transform, opacity !important;
   }
-  
-  [class*="hover:shadow"] {
-    transition: transform 0.2s ease !important;
+
+  /* Frosted glass (backdrop-filter) is very expensive while scrolling on phones */
+  [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
 }
 
-/* Optimize shadow animations - use transform instead */
-[class*="hover:shadow"] {
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Optimize animations */
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* Optimize image rendering */
-img {
-  content-visibility: auto;
-  contain: layout style paint;
-}
-
-/* Lazy load optimization */
-[loading="lazy"] {
-  content-visibility: auto;
 }

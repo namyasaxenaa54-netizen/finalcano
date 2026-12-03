@@ -77,7 +77,7 @@ const BrandPageTemplate = ({ brandData, products = [] }) => {
   const ProductCard = ({ product }) => (
     <div className="product-card group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
       <div className="relative h-64 sm:h-72 md:h-80 bg-gray-50">
-        <img 
+        <img loading="lazy" decoding="async" 
           src={product.image}
           alt={product.name}
           className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-700"
@@ -136,7 +136,7 @@ const BrandPageTemplate = ({ brandData, products = [] }) => {
             className="hover:opacity-80 transition-opacity cursor-pointer"
             aria-label="Return to homepage"
           >
-            <img 
+            <img loading="lazy" decoding="async" 
               src="https://customer-assets.emergentagent.com/job_crystal-brands-1/artifacts/lrvcnut7_Screenshot%202026-03-14%20at%203.14.05%E2%80%AFPM.png"
               alt="CanoCrystal"
               className="h-10 sm:h-12 w-auto"
@@ -170,7 +170,7 @@ const BrandPageTemplate = ({ brandData, products = [] }) => {
         {/* Brand Banner Image */}
         {bannerImage && (
           <div className="mb-12 md:mb-16 rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl bg-white mx-auto" style={{ maxWidth: '1200px' }}>
-            <img 
+            <img loading="lazy" decoding="async" 
               src={bannerImage}
               alt={`${name} Products`}
               className="w-full h-auto object-contain"

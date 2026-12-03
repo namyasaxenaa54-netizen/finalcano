@@ -121,7 +121,7 @@ const LightThemeHero = () => {
               <div className="relative h-[620px] rounded-3xl overflow-hidden bg-white shadow-2xl hover:shadow-3xl transition-shadow duration-300 hover:-translate-y-2 border-2 border-gray-100" style={{ transition: 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease' }}>
                 {/* Background Image with Better Overlay */}
                 <div className="absolute inset-0">
-                  <img 
+                  <img loading="lazy" decoding="async"
                     src={brand.image}
                     alt={brand.name}
                     className="w-full h-full object-cover opacity-30 group-hover:opacity-40 transition-opacity duration-300 group-hover:scale-105"
@@ -146,7 +146,7 @@ const LightThemeHero = () => {
                           boxShadow: `0 15px 50px ${brand.color}50`
                         }}
                       >
-                        <img 
+                        <img loading="lazy" decoding="async"
                           src={brand.logo} 
                           alt={`${brand.name} logo`}
                           className={`w-full h-full ${
