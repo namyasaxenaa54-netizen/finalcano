@@ -77,7 +77,7 @@ const IndustriesSection = () => {
                 className="group cursor-pointer"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <div className={`relative h-full bg-gradient-to-br ${industry.bgGradient} backdrop-blur-sm border border-[#B76E79]/10 rounded-2xl p-6 sm:p-8 shadow-md hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 overflow-hidden`}>
+                <div className={`relative h-full bg-gradient-to-br ${industry.bgGradient} border border-[#B76E79]/10 rounded-2xl p-6 sm:p-8 shadow-md hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 overflow-hidden`}>
                   {/* Icon container */}
                   <div className="relative z-10 mb-6">
                     <div className={`inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br ${industry.gradient} shadow-lg transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-300`}>

@@ -89,7 +89,7 @@ const BrandsEcosystem = () => {
                       border: `2px solid ${brand.color}30`
                     }}
                   >
-                    <img 
+                    <img loading="lazy" decoding="async" 
                       src={brand.logo} 
                       alt={`${brand.name} logo`}
                       className="w-full h-full object-contain"

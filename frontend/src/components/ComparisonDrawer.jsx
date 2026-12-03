@@ -59,7 +59,7 @@ const ComparisonDrawer = ({ products, isOpen, onClose }) => {
                 >
                   <X size={14} className="sm:w-4 sm:h-4" />
                 </button>
-                <img 
+                <img loading="lazy" decoding="async" 
                   src={product.image}
                   alt={product.name}
                   className="w-full h-32 sm:h-40 object-contain mb-3 sm:mb-4 bg-white rounded-xl"

@@ -122,8 +122,8 @@ const TechnologySection = () => {
         {/* Visual Animation Area */}
         <div className="mt-12 sm:mt-16 relative h-48 sm:h-64 bg-gradient-to-r from-[#FAF9F6] via-[#FFFEF7] to-[#FAF9F6] rounded-3xl overflow-hidden flex items-center justify-center">
           <div className="absolute inset-0 opacity-20">
-            <img
-              src="https://images.unsplash.com/photo-1701422052265-64f0ac28dcd6?crop=entropy&cs=srgb&fm=jpg&q=85"
+            <img loading="lazy" decoding="async"
+              src="https://images.unsplash.com/photo-1701422052265-64f0ac28dcd6?crop=entropy&cs=srgb&fm=jpg&q=80&w=1200"
               alt="Technology"
               className="w-full h-full object-cover"
             />

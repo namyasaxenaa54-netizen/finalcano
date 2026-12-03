@@ -85,7 +85,7 @@ const CanoBondPlywoodPage = () => {
             <div className="max-w-7xl mx-auto text-center">
               {/* Logo */}
               <div className="mb-8 flex justify-center">
-                <img 
+                <img loading="lazy" decoding="async" 
                   src="https://customer-assets-lqy194kg.emergentagent.net/job_crystal-brands-1/artifacts/r07zu3oz_WhatsApp%20Image%202026-09-20%20at%2017.02.02.jpeg"
                   alt="CanoBond Premium Quality Plywood"
                   className="h-64 w-auto object-contain max-w-full"
@@ -137,7 +137,7 @@ const CanoBondPlywoodPage = () => {
                   >
                     {/* Product Image */}
                     <div className="relative h-80 bg-gradient-to-br from-gray-50 to-gray-100 overflow-hidden">
-                      <img 
+                      <img loading="lazy" decoding="async" 
                         src={product.image}
                         alt={`${product.name} Premium Quality Plywood`}
                         className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500"

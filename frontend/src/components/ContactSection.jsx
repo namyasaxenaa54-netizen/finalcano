@@ -64,7 +64,7 @@ const ContactSection = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12">
           {/* Contact Form */}
-          <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-6 sm:p-8 shadow-lg border border-[#B76E79]/10">
+          <div className="bg-white/80 rounded-3xl p-6 sm:p-8 shadow-lg border border-[#B76E79]/10">
             <h3 className="text-2xl font-bold text-[#2C2C2C] mb-6">
               Send us a message
             </h3>
@@ -141,7 +141,7 @@ const ContactSection = () => {
           {/* Contact Information */}
           <div className="space-y-6 sm:space-y-8">
             {/* Contact Cards */}
-            <div className="bg-gradient-to-br from-[#C9A0A0]/10 to-[#B76E79]/10 backdrop-blur-sm rounded-3xl p-6 sm:p-8 shadow-md hover:shadow-lg transition-shadow duration-300 border border-[#B76E79]/20">
+            <div className="bg-gradient-to-br from-[#C9A0A0]/10 to-[#B76E79]/10 rounded-3xl p-6 sm:p-8 shadow-md hover:shadow-lg transition-shadow duration-300 border border-[#B76E79]/20">
               <div className="flex items-start space-x-4">
                 <div className="flex-shrink-0">
                   <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#B76E79] to-[#C9A0A0] flex items-center justify-center shadow-md">
@@ -156,7 +156,7 @@ const ContactSection = () => {
               </div>
             </div>
 
-            <div className="bg-gradient-to-br from-[#8B7E8B]/10 to-[#A68A7A]/10 backdrop-blur-sm rounded-3xl p-6 sm:p-8 shadow-md hover:shadow-lg transition-shadow duration-300 border border-[#8B7E8B]/20">
+            <div className="bg-gradient-to-br from-[#8B7E8B]/10 to-[#A68A7A]/10 rounded-3xl p-6 sm:p-8 shadow-md hover:shadow-lg transition-shadow duration-300 border border-[#8B7E8B]/20">
               <div className="flex items-start space-x-4">
                 <div className="flex-shrink-0">
                   <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#8B7E8B] to-[#A68A7A] flex items-center justify-center shadow-md">
@@ -171,7 +171,7 @@ const ContactSection = () => {
               </div>
             </div>
 
-            <div className="bg-gradient-to-br from-[#A68A7A]/10 to-[#8B7E8B]/10 backdrop-blur-sm rounded-3xl p-6 sm:p-8 shadow-md hover:shadow-lg transition-shadow duration-300 border border-[#A68A7A]/20">
+            <div className="bg-gradient-to-br from-[#A68A7A]/10 to-[#8B7E8B]/10 rounded-3xl p-6 sm:p-8 shadow-md hover:shadow-lg transition-shadow duration-300 border border-[#A68A7A]/20">
               <div className="flex items-start space-x-4">
                 <div className="flex-shrink-0">
                   <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#A68A7A] to-[#8B7E8B] flex items-center justify-center shadow-md">
@@ -187,7 +187,7 @@ const ContactSection = () => {
             </div>
 
             {/* Distributor Info */}
-            <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-6 sm:p-8 shadow-md border border-[#B76E79]/10">
+            <div className="bg-white/80 rounded-3xl p-6 sm:p-8 shadow-md border border-[#B76E79]/10">
               <h4 className="text-xl font-bold text-[#2C2C2C] mb-4">
                 Become a Distributor
               </h4>

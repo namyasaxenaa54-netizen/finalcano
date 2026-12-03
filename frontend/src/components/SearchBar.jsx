@@ -83,7 +83,7 @@ const SearchBar = () => {
                 className="flex items-center space-x-3 sm:space-x-4 p-2 sm:p-3 hover:bg-gray-50 rounded-xl cursor-pointer transition-colors"
               >
                 {product.image && (
-                  <img 
+                  <img loading="lazy" decoding="async" 
                     src={product.image} 
                     alt={product.name}
                     className="w-12 h-12 sm:w-16 sm:h-16 object-contain rounded-lg bg-gray-50"

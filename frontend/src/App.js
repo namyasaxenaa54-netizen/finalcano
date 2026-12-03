@@ -6,6 +6,10 @@ import SleekLoader from './components/Loader';
 import SEO from './components/SEO';
 import ErrorBoundary from './components/ErrorBoundary';
 import Lenis from '@studio-freight/lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 // Lazy load pages for better performance
 const Header = lazy(() => import('./components/Header'));
@@ -60,38 +64,33 @@ function App() {
     setLoading(false);
   };
 
-  // Optimized smooth scrolling for performance
+  // Smooth wheel scrolling. Lenis is driven by GSAP's ticker so Lenis and
+  // ScrollTrigger update in the same frame (no double rAF loops, no jitter).
+  // Touch devices keep native scrolling, which is always the smoothest there.
+  // Note: do NOT set `scroll-behavior: smooth` on <html> - it fights Lenis
+  // and is the main cause of stuttery scrolling.
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return undefined;
+
     const lenis = new Lenis({
-      duration: 1.0, // Reduced from 1.5s for better responsiveness
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Exponential decay for smooth deceleration
+      lerp: 0.1, // frame-rate independent smoothing (feels consistent on 60Hz and 120Hz screens)
       smoothWheel: true,
-      wheelMultiplier: 1.0, // Increased from 0.8 for more responsive feel
-      touchMultiplier: 2.0, // Native-like touch response
-      smoothTouch: false, // Disable smooth scroll on touch devices - use native for better performance
+      wheelMultiplier: 1,
+      smoothTouch: false,
+      syncTouch: false, // native momentum scrolling on phones/tablets
+      touchMultiplier: 1,
       infinite: false,
-      syncTouch: true, // Keep touch synchronized for better mobile experience
     });
 
-    let rafId;
-    function raf(time) {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    }
-
-    rafId = requestAnimationFrame(raf);
+    lenis.on('scroll', ScrollTrigger.update);
+    const tick = (time) => lenis.raf(time * 1000);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      gsap.ticker.remove(tick);
       lenis.destroy();
-    };
-  }, []);
-
-  // Smooth scroll behavior
-  useEffect(() => {
-    document.documentElement.style.scrollBehavior = 'smooth';
-    return () => {
-      document.documentElement.style.scrollBehavior = 'auto';
     };
   }, []);
 
